@@ -1,0 +1,11 @@
+{
+  "name": "space-engineers-wiki",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dump": "node dumper/dump.mjs vendor/se1 build/data.json",
+    "build": "node gen/gen.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": { "fast-xml-parser": "^5.2.0" }
+}
