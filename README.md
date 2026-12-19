@@ -83,7 +83,7 @@ Space Engineers is © Keen Software House; this site is not affiliated with them
 `gen/base.css` is the design system all our wikis share: header, nav, search,
 tables, chips, cards, buttons, footer and 404. It uses only CSS variables for
 color. Each site's `gen/style.css` defines its own palette in `:root` (here:
-dark gunmetal and hazard amber) plus site-specific rules. `gen/wikis.mjs` holds
+the game's own HUD colors from `Hud/Default.sbc`: pale cyan, slate and warning yellow) plus site-specific rules. `gen/wikis.mjs` holds
 the shared list of wikis behind the `/wikis/` page.
 
 The canonical copies of `base.css`, `wikis.mjs`, `tests/base-css.test.mjs` and

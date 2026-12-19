@@ -1,9 +1,9 @@
 :root{
-/* Space Engineers: dark gunmetal steel + hazard amber. Variable contract: see base.css */
---bg:#16191d;--panel:#1f242a;--panel2:#283038;--line:#39424c;--fg:#e6e9ec;--muted:#9aa4ae;
---accent:#f29a2e;--accent2:#7fc4e8;--link:#ffb85c;--good:#8fd16a;--bad:#ff6a5c;
---header-bg:#101316ee;--code-bg:#121518;--code-inline:#2c333b;--inset:#121518;--row-hover:#2a3139;
---btn-bg:#3a2a14;--btn-hover:#4d3719;--btn-line:#a8661c;--on-bg:#3d2c15;--focus:#f29a2e;--shadow:#000a}
+/* Space Engineers: the game's own HUD colors (Content/Data/Hud/Default.sbc): pale cyan, slate, warning yellow. Variable contract: see base.css */
+--bg:#0d1419;--panel:#141e25;--panel2:#1b2830;--line:#3a4954;--fg:#e3f3f8;--muted:#93a9b4;
+--accent:#bbe9f6;--accent2:#e6e645;--link:#8fd6ee;--good:#45e645;--bad:#e64545;
+--header-bg:#0a1014ee;--code-bg:#0a1014;--code-inline:#22323c;--inset:#0a1014;--row-hover:#1e2c35;
+--btn-bg:#183442;--btn-hover:#20465a;--btn-line:#4d8aa3;--on-bg:#1c3d4c;--focus:#bbe9f6;--shadow:#000a}
 h1{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 /* placeholder icons: the server files ship no textures */
 .ph{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:4px;font:700 .62rem/1 var(--sans);letter-spacing:.02em;color:hsl(var(--h) 80% 85%);background:hsl(var(--h) 30% 24%);border:1px solid hsl(var(--h) 40% 40%)}
@@ -12,7 +12,7 @@ h1{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .tile .ph.big{width:48px;height:48px}
 .grid.large,.grid.small{display:inline-grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:3px;font:700 .68rem/1 var(--mono);flex:none}
 .grid.large{background:var(--on-bg);color:var(--accent);border:1px solid var(--btn-line)}
-.grid.small{background:#17303d;color:var(--accent2);border:1px solid #2f6580}
+.grid.small{background:#33331a;color:var(--accent2);border:1px solid #8a8a2e}
 h1 .grid{font-size:.8rem;width:1.6rem;height:1.6rem}
 .badge.dlc{background:#2c2440;border-color:#5b4a8a;color:#cdbdff}
 tr.crit td{background:var(--on-bg)}

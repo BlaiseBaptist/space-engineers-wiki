@@ -32,7 +32,7 @@ def parse_config(argv=None):
 ROOT, PORT, HOST, DEV = parse_config()
 
 DEV_CSS = """
-:root{--bg:#15142a;--panel:#1f1e3a;--panel2:#292749;--line:#43417c;--fg:#e9ebfa;--muted:#a9abcf;--accent:#66a7ff;--accent2:#b79cff;--link:#9cc6ff;--focus:#b79cff;--header-bg:#100f24ee;--code-bg:#110f25;--code-inline:#2c2a52;--inset:#121128;--row-hover:#2c2a52;--btn-bg:#272a5a;--btn-hover:#343a7a;--btn-line:#6a82e6;--on-bg:#303670;--dev-glow:#6a82ff3a}
+:root{--bg:#15142a;--panel:#1f1e3a;--panel2:#292749;--line:#43417c;--fg:#e9ebfa;--muted:#a9abcf;--accent:#bbe9f6;--accent2:#b79cff;--link:#9cc6ff;--focus:#b79cff;--header-bg:#100f24ee;--code-bg:#110f25;--code-inline:#2c2a52;--inset:#121128;--row-hover:#2c2a52;--btn-bg:#272a5a;--btn-hover:#343a7a;--btn-line:#6a82e6;--on-bg:#303670;--dev-glow:#6a82ff3a}
 body{background:radial-gradient(circle at top center,var(--dev-glow) 0%,var(--bg) 520px)}
 header.top{box-shadow:0 2px 18px var(--dev-glow)}
 header.top{border-bottom:2px solid #8f7cff}
