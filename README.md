@@ -44,8 +44,8 @@ game's own definition files, in the style of our
 ```sh
 NO_PULL=1 ./build.sh # dump vendor/se1 and generate build/site
 ./build.sh           # same, after pulling the latest server data
-npm test             # dumper (fixture + vendor data), generated site, serve.py
-./serve.py 8000      # serve build/site on http://127.0.0.1:8000 (dev theme)
+npm test             # dumper (fixture + vendor data), generated site, server
+packages/wiki-serve/target/release/wiki-serve 8000   # serve build/site on http://127.0.0.1:8000 (dev theme)
 ```
 
 ## Data
@@ -59,13 +59,14 @@ textures. Set `DATA_HOST` to use another Linux box.
 
 ## Hosting
 
-- `serve.py` serves `build/site` on 127.0.0.1:8751. It allows only GET and HEAD
+- The server, `packages/wiki-serve` (Rust, built by `build.sh`), serves `build/site` on 127.0.0.1:8751. It allows only GET and HEAD
   for static files, with no directory listings, no dotfiles and security
-  headers. Any other port, or `--dev`, adds a purple dev theme.
+  headers. Any other port, or `--dev`, adds the dev theme in `hosting/dev-theme.css`;
+  the default port is in `hosting/serve.conf`.
 - The site is its own Tailscale node, `space-engineers`: a userspace tailscaled
   (`hosting/com.blaise.tailscaled-space-engineers.plist`, state in
   `~/.local/state/ts-space-engineers`) whose Funnel points straight at
-  `serve.py` on 127.0.0.1:8751 (`hosting/com.blaise.space-engineers-wiki.serve.plist`).
+  the server on 127.0.0.1:8751 (`hosting/com.blaise.space-engineers-wiki.serve.plist`).
   There's no nginx in front.
 - `hosting/com.blaise.space-engineers-wiki.build.plist` rebuilds the site nightly at 06:27.
   Only one build runs at a time.
@@ -73,7 +74,7 @@ textures. Set `DATA_HOST` to use another Linux box.
 Live site: <https://space-engineers.tail2b35ba.ts.net>. Every page links to
 `/wikis/`, which lists the sister wikis.
 
-Deploy: `./deploy.sh` fast-forwards to `origin/main`, runs `build.sh`, restarts
+Deploy: `./deploy.sh` fast-forwards to `origin/main`, runs `build.sh`, installs or restarts
 the `com.blaise.space-engineers-wiki.serve` launchd job and checks that it answers.
 
 Space Engineers is © Keen Software House; this site is not affiliated with them.

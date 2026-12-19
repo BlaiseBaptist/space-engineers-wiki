@@ -1,4 +1,4 @@
-// Builds the site from vendor/se1 into a temp dir and serves it with serve.py.
+// Builds the site from vendor/se1 into a temp dir and serves it with packages/wiki-serve.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { serverBin } from './helpers/wiki-serve.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const have = fs.existsSync(path.join(ROOT, 'vendor/se1/CubeBlocks'));
@@ -53,7 +54,7 @@ test('generates every page and serves it safely', { skip: !have && 'run scripts/
   fs.writeFileSync(path.join(site, '.secret'), 'x');
 
   const port = 20000 + Math.floor(Math.random() * 20000);
-  const srv = spawn('python3', ['serve.py', String(port), site], { cwd: ROOT, stdio: 'ignore' });
+  const srv = spawn(serverBin(), [String(port), site, '127.0.0.1', '--prod'], { cwd: ROOT, stdio: 'ignore' });
   try {
     const get = async (p, init) => { for (let i = 0; i < 50; i++) { try { return await fetch(`http://127.0.0.1:${port}${p}`, init); } catch { await sleep(100); } } throw new Error('server did not start'); };
     assert.equal((await get('/')).status, 200);
