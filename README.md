@@ -50,8 +50,8 @@ packages/wiki-serve/target/release/wiki-serve 8000   # serve build/site on http:
 
 ## Data
 
-The Mac can't run steamcmd natively, so `scripts/pull-data.sh` does the
-download on war (Linux x86_64). War fetches the free Space Engineers Dedicated
+A Mac can't run steamcmd natively, so `scripts/pull-data.sh` runs on Linux:
+locally on war, or over ssh to war from a Mac. It fetches the free Space Engineers Dedicated
 Server (Steam app 298740) anonymously with steamcmd and records the Steam build
 id. The script then copies only the `.sbc` definitions and English text into
 `vendor/se1` (git-ignored). The Dedicated Server ships no icons or other
@@ -59,23 +59,23 @@ textures. Set `DATA_HOST` to use another Linux box.
 
 ## Hosting
 
-- The server, `packages/wiki-serve` (Rust, built by `build.sh`), serves `build/site` on 127.0.0.1:8751. It allows only GET and HEAD
+- The server, `packages/wiki-serve` (Rust, built by `build.sh`), serves `build/site` on 127.0.0.1:8755. It allows only GET and HEAD
   for static files, with no directory listings, no dotfiles and security
   headers. Any other port, or `--dev`, adds the dev theme in `hosting/dev-theme.css`;
   the default port is in `hosting/serve.conf`.
 - The site is its own Tailscale node, `space-engineers`: a userspace tailscaled
-  (`hosting/com.blaise.tailscaled-space-engineers.plist`, state in
+  (`wiki-tailscaled@space-engineers.service` on war, from mindustry-wiki, state in
   `~/.local/state/ts-space-engineers`) whose Funnel points straight at
-  the server on 127.0.0.1:8751 (`hosting/com.blaise.space-engineers-wiki.serve.plist`).
+  the server on 127.0.0.1:8755 (`hosting/space-engineers-wiki.service`).
   There's no nginx in front.
-- `hosting/com.blaise.space-engineers-wiki.build.plist` rebuilds the site nightly at 06:27.
+- `hosting/space-engineers-wiki-build.timer` rebuilds the site nightly at 06:27.
   Only one build runs at a time.
 
 Live site: <https://space-engineers.tail2b35ba.ts.net>. Every page links to
 `/wikis/`, which lists the sister wikis.
 
 Deploy: `./deploy.sh` fast-forwards to `origin/main`, runs `build.sh`, installs or restarts
-the `com.blaise.space-engineers-wiki.serve` launchd job and checks that it answers.
+the `space-engineers-wiki.service` systemd user unit on war and checks that it answers.
 
 Space Engineers is © Keen Software House; this site is not affiliated with them.
 

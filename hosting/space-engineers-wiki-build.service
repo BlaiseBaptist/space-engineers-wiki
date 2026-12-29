@@ -1,0 +1,10 @@
+[Unit]
+Description=Rebuild the Space Engineers wiki
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/space-engineers-wiki
+Environment=PATH=%h/.local/share/t3-node/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/space-engineers-wiki/build.sh
+Nice=10
