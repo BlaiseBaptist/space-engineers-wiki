@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Deploy the live wiki: fast-forward to origin/main, rebuild the site and server, install the server's
-# launchd job from hosting/ if it changed (else restart it), check it answers.
+# Deploy the live wiki (run on war, which hosts it): fast-forward to origin/main, rebuild the site and
+# server, install the systemd user units from hosting/, restart the server, check it answers.
 # Wrapped in main so bash parses the whole file before the pull can rewrite it.
 set -euo pipefail
 main() {
@@ -9,20 +9,17 @@ main() {
   git switch -q main
   git merge --ff-only -q origin/main
   ./build.sh
-  local label=com.blaise.space-engineers-wiki.serve domain="gui/$(id -u)"
-  local plist="$HOME/Library/LaunchAgents/$label.plist"
-  mkdir -p logs
-  if cmp -s "hosting/$label.plist" "$plist"; then
-    launchctl kickstart -k "$domain/$label"
-  else
-    cp "hosting/$label.plist" "$plist"
-    launchctl bootout "$domain/$label" 2>/dev/null || true
-    for _ in 1 2 3 4 5; do launchctl bootstrap "$domain" "$plist" 2>/dev/null && break; sleep 1; done
-  fi
+  local units="$HOME/.config/systemd/user"
+  mkdir -p "$units"
+  cp hosting/*.service hosting/*.timer "$units/"
+  systemctl --user daemon-reload
+  systemctl --user enable -q space-engineers-wiki.service
+  systemctl --user enable -q --now space-engineers-wiki-build.timer
+  systemctl --user restart space-engineers-wiki.service
   for _ in 1 2 3 4 5 6 7 8 9 10; do
-    if curl -fsS -o /dev/null http://127.0.0.1:8751/; then echo "deployed $(git rev-parse --short HEAD)"; return; fi
+    if curl -fsS -o /dev/null http://127.0.0.1:8755/; then echo "deployed $(git rev-parse --short HEAD)"; return; fi
     sleep 1
   done
-  echo "server did not answer on 127.0.0.1:8751" >&2; return 1
+  echo "server did not answer on 127.0.0.1:8755" >&2; return 1
 }
 main "$@"

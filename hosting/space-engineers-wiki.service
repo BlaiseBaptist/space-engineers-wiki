@@ -1,0 +1,13 @@
+[Unit]
+Description=Space Engineers wiki server
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/space-engineers-wiki
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/space-engineers-wiki/packages/wiki-serve/target/release/wiki-serve 8755 %h/space-engineers-wiki/build/site
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
